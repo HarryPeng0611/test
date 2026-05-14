@@ -3,81 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>註冊頁面</title>
+  <title>隨機背景色按鈕</title>
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
+      min-height: 100vh;
       font-family: Arial, sans-serif;
       background: #f2f2f2;
+      color: #1f2937;
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
+      transition: background-color 0.3s ease;
     }
 
     .container {
-      background: #fff;
-      padding: 25px;
-      border-radius: 10px;
-      width: 320px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-
-    h2 {
+      width: min(90%, 360px);
+      padding: 32px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
       text-align: center;
-      margin-bottom: 20px;
     }
 
-    label {
-      font-size: 14px;
-      display: block;
-      margin-top: 10px;
+    h1 {
+      font-size: 28px;
+      margin-bottom: 12px;
     }
 
-    input {
-      width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
+    p {
+      margin-bottom: 24px;
+      color: #4b5563;
+      line-height: 1.6;
     }
 
     button {
       width: 100%;
-      margin-top: 20px;
-      padding: 10px;
-      background: #4CAF50;
-      color: white;
+      padding: 12px 20px;
+      background: #2563eb;
+      color: #fff;
       border: none;
-      border-radius: 5px;
+      border-radius: 10px;
       cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
     button:hover {
-      background: #45a049;
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
-    <h2>會員註冊</h2>
+  <main class="container">
+    <h1>隨機背景色</h1>
+    <p>點擊下方按鈕，頁面背景會隨機切換成不同顏色。</p>
+    <button type="button" id="changeColorButton">變更背景色</button>
+  </main>
 
-    <form action="#" method="post">
-      
-      <label for="name">姓名</label>
-      <input type="text" id="name" name="name" required>
+  <script>
+    const colors = [
+      '#f2f2f2',
+      '#fef3c7',
+      '#dcfce7',
+      '#dbeafe',
+      '#ccfbf1',
+      '#fee2e2',
+      '#ffedd5'
+    ];
 
-      <label for="email">信箱</label>
-      <input type="email" id="email" name="email" required>
+    const changeColorButton = document.querySelector('#changeColorButton');
+    let currentColor = '#f2f2f2';
 
-      <label for="username">帳號</label>
-      <input type="text" id="username" name="username" required minlength="4">
+    changeColorButton.addEventListener('click', () => {
+      const availableColors = colors.filter((color) => color !== currentColor);
+      const randomIndex = Math.floor(Math.random() * availableColors.length);
 
-      <label for="password">密碼</label>
-      <input type="password" id="password" name="password" required minlength="6">
-
-      <button type="submit">註冊</button>
-    </form>
-  </div>
+      currentColor = availableColors[randomIndex];
+      document.body.style.backgroundColor = currentColor;
+    });
+  </script>
 </body>
 </html>
